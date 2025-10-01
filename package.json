@@ -1,0 +1,28 @@
+{
+	"name": "ppt-maker",
+	"version": "0.1.0",
+	"type": "module",
+	"bin": {
+		"ppt-maker": "./src/cli/index.ts"
+	},
+	"scripts": {
+		"dev": "bun run src/cli/index.ts",
+		"build": "bun build src/cli/index.ts --outdir dist --target bun",
+		"start": "bun run src/cli/index.ts",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"check": "biome check --write ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.2.4",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
+	},
+	"dependencies": {
+		"commander": "^14.0.1",
+		"dotenv": "^17.2.3",
+		"openai": "^6.0.1"
+	}
+}
