@@ -14,18 +14,21 @@ export async function generateSlides(
 	console.log(`Generating slides for: "${query}"`);
 	console.log(`Using model: ${model}`);
 
+	const supportsJsonMode = model.includes("anthropic") || model.includes("gpt");
+	const supportsImageGen = model.includes("gemini") && model.includes("image");
+
 	try {
 		const completion = await client.chat.completions.create({
 			model,
 			messages: [
-				{ role: "system", content: createSystemPrompt() },
+				{ role: "system", content: createSystemPrompt(supportsImageGen) },
 				{
 					role: "user",
 					content: `Create a complete presentation about: ${query}`,
 				},
 			],
 			temperature: 0.7,
-			response_format: { type: "json_object" },
+			...(supportsJsonMode && { response_format: { type: "json_object" } }),
 		});
 
 		const content = completion.choices[0]?.message?.content;

@@ -4,7 +4,7 @@ dotenv.config();
 
 export const config = {
 	openRouterApiKey: process.env.OPENROUTER_API_KEY || "",
-	defaultModel: "anthropic/claude-sonnet-4.5",
+	defaultModel: "google/gemini-2.5-flash-image-preview",
 };
 
 export function validateEnv(): void {

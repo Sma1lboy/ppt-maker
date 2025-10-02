@@ -32,18 +32,18 @@ program
 			const outputPath = join(process.cwd(), options.output);
 			await writeFile(outputPath, html, "utf-8");
 
-			console.log(`\n✅ Presentation created successfully!`);
+			console.log("\n✅ Presentation created successfully!");
 			console.log(`📄 File: ${outputPath}`);
 			console.log(`📊 Slides: ${slides.length}`);
 			console.log(
-				`\n💡 Open the file in your browser to view the presentation`,
+				"\n💡 Open the file in your browser to view the presentation",
 			);
-			console.log(`   Use arrow keys or click buttons to navigate`);
+			console.log("   Use arrow keys or click buttons to navigate");
 		} catch (error) {
 			if (error instanceof Error) {
 				console.error(`\n❌ Error: ${error.message}`);
 			} else {
-				console.error(`\n❌ Unknown error occurred`);
+				console.error("\n❌ Unknown error occurred");
 			}
 			process.exit(1);
 		}
